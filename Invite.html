@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ballett Einladung</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 300px;
+      height: 200px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 16px;
+      transition: transform 0.1s ease;
+    }
+
+    #yes-btn {
+      background: #4caf50;
+      color: white;
+      font-size: 20px;
+      padding: 14px 28px; /* größer */
+      margin-right: 10px;
+    }
+
+    #no-btn {
+      background: #f44336;
+      color: white;
+      position: absolute;
+      top: 80px;
+      left: 180px;
+    }
+
+    #image-container {
+      margin-top: 30px;
+      display: none;
+    }
+
+    #image-container img {
+      max-width: 300px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+  <h1>Gehst du mit mir ins Ballet?</h1>
+
+  <div class="buttons">
+    <button id="yes-btn">Ja</button>
+    <button id="no-btn">Nein</button>
+  </div>
+
+  <div id="image-container">
+    <!-- Ersetze das src durch ein eigenes Bild, wenn du möchtest -->
+    <img src="https://images.pexels.com/photos/1820143/pexels-photo-1820143.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Ballett" />
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yes-btn');
+    const noBtn = document.getElementById('no-btn');
+    const imageContainer = document.getElementById('image-container');
+
+    yesBtn.addEventListener('click', () => {
+      imageContainer.style.display = 'block';
+    });
+
+    function moveNoButton() {
+      const container = document.querySelector('.buttons');
+      const containerRect = container.getBoundingClientRect();
+      const btnRect = noBtn.getBoundingClientRect();
+
+      const maxX = containerRect.width - btnRect.width;
+      const maxY = containerRect.height - btnRect.height;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    // Bewegt den "Nein"-Button, wenn man versucht, ihn zu klicken
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('mousedown', moveNoButton);
+  </script>
+</body>
+</html>
